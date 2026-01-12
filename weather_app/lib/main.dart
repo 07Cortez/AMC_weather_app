@@ -15,19 +15,6 @@ class WeatherApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         scaffoldBackgroundColor: Colors.white,
-
-        useMaterial3: true,
-
-        appBarTheme: const AppBarTheme(
-          backgroundColor: Colors.white,
-          foregroundColor: Colors.black,
-          elevation: 0,
-        ),
-
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: Colors.blue,
-          background: Colors.white,
-        ),
       ),
       home: const WeatherScreen(),
     );

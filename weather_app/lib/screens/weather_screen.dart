@@ -16,7 +16,6 @@ class _WeatherScreenState extends State<WeatherScreen> {
   @override
   void initState() {
     super.initState();
-    // Default city
     weatherFuture = WeatherService.getWeather('Caloocan');
   }
 
@@ -36,7 +35,6 @@ class _WeatherScreenState extends State<WeatherScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // Changed color from 0xFF00BCD4 to Purple
     const Color brandPurple = Colors.purple;
 
     return Scaffold(
@@ -54,13 +52,12 @@ class _WeatherScreenState extends State<WeatherScreen> {
         ),
         centerTitle: true,
         elevation: 0,
-        backgroundColor: brandPurple, // Applied Purple here
+        backgroundColor: brandPurple,
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20.0),
         child: Column(
           children: [
-            // SEARCH SECTION
             Row(
               children: [
                 Expanded(
@@ -89,7 +86,7 @@ class _WeatherScreenState extends State<WeatherScreen> {
                   icon: const Icon(Icons.search, size: 18),
                   label: const Text('Search'),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: brandPurple, // Applied Purple here
+                    backgroundColor: brandPurple,
                     foregroundColor: Colors.white,
                     minimumSize: const Size(100, 50),
                     shape: RoundedRectangleBorder(
@@ -101,12 +98,10 @@ class _WeatherScreenState extends State<WeatherScreen> {
             ),
             const SizedBox(height: 30),
 
-            // WEATHER DISPLAY
             FutureBuilder<Weather>(
               future: weatherFuture,
               builder: (context, snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
-                  // Changed spinner to purple so it's visible on white
                   return const Center(child: CircularProgressIndicator(color: brandPurple));
                 }
                 if (snapshot.hasError) {
@@ -120,12 +115,11 @@ class _WeatherScreenState extends State<WeatherScreen> {
                   return Stack(
                     alignment: Alignment.centerLeft,
                     children: [
-                      // Main Weather Card
                       Container(
                         width: double.infinity,
                         padding: const EdgeInsets.symmetric(vertical: 40, horizontal: 20),
                         decoration: BoxDecoration(
-                          color: brandPurple, // Applied Purple here
+                          color: brandPurple,
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Column(
@@ -174,7 +168,6 @@ class _WeatherScreenState extends State<WeatherScreen> {
                           ],
                         ),
                       ),
-                      // Decorative menu circle
                       Positioned(
                         left: -10,
                         child: CircleAvatar(
